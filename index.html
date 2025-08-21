@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>〔𝗦𝗔𝗗 𝗠.𝗠〕√ YouTube Watch Time Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #ff0000; /* YouTube red */
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 1rem;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            width: 90%;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 1rem 0;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #cc0000;
+        }
+        #result {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        footer {
+            margin-top: auto;
+            padding: 1rem;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>YouTube Watch Time Calculator</h1>
+    </header>
+    <div class="container">
+        <h2>Calculate Watch Time</h2>
+        <p>Enter a YouTube video URL to estimate watch time.</p>
+        <input type="text" id="videoUrl" placeholder="e.g., https://www.youtube.com/watch?v=VIDEO_ID">
+        <button onclick="calculateWatchTime()">Calculate</button>
+        <div id="result"></div>
+    </div>
+    <footer>
+        <p>&copy; 2025 YouTube Watch Time Calculator. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function calculateWatchTime() {
+            const videoUrl = document.getElementById('videoUrl').value;
+            const resultDiv = document.getElementById('result');
+
+            // Basic URL validation
+            if (!videoUrl.includes('youtube.com/watch?v=')) {
+                resultDiv.innerHTML = '<p style="color: red;">Please enter a valid YouTube video URL.</p>';
+                return;
+            }
+
+            // Placeholder for watch time calculation
+            // In a real application, you'd use YouTube Data API to fetch video details
+            resultDiv.innerHTML = '<p>Fetching watch time... (This is a demo response)</p>';
+
+            // Example: Simulate API call (replace with actual API integration)
+            setTimeout(() => {
+                resultDiv.innerHTML = '<p>Estimated watch time for this video: <strong>5 minutes</strong> (Demo).</p>';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
